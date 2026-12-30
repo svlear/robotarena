@@ -36,8 +36,9 @@ const num = (v, k) => (k === 'spd' ? v.toFixed(1) : Math.round(v).toString()).re
 // ---- turntable pictures: one sheet of 24 views per robot, fetched when first needed
 const sheets = {};
 function sheet(i, done) {
-  let s = sheets[i];
-  if (!s) { s = sheets[i] = { img: new Image(), ok: false, wait: [] }; s.img.onload = () => { s.ok = true; s.wait.splice(0).forEach(f => f()) }; s.img.src = `img/spin/${R[i].id}.webp` }
+  let s = sheets['r' + i]; delete sheets['r' + i];
+  if (!s) { s = { img: new Image(), ok: false, wait: [] }; s.img.onload = () => { s.ok = true; s.wait.splice(0).forEach(f => f()) }; s.img.src = `img/spin/${R[i].id}.webp` }
+  sheets['r' + i] = s; for (const k of Object.keys(sheets).slice(0, -5)) delete sheets[k]; // a decoded sheet is 27 MB: keep the last five, phones run out of memory otherwise
   if (done) s.ok ? done() : s.wait.push(done); return s;
 }
 const thumbs = {};
@@ -64,6 +65,7 @@ stage.addEventListener('keydown', e => { const d = { ArrowLeft: 15, ArrowRight: 
 const eyes = new IntersectionObserver(x => { shown = x[0].isIntersecting }); eyes.observe(stage);
 
 // ---- robot page
+const linkTo = () => location.origin + location.pathname + (asked in TXT ? '?lang=' + lang : '') + '#' + slug(sel);
 const list = () => order.filter(i => tab < 0 || R[i].r === tab);
 function title(text, fallback) { const m = /^([^a-zçğıöşü:]{2,}):\s*(.+)$/.exec(text); const d = m ? m[2] : text; return [m ? m[1] : fallback, d[0].toLocaleUpperCase(lang) + d.slice(1)] }
 function robot() {
@@ -88,7 +90,7 @@ $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 $('strip').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i) };
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = +b.dataset.k; strip(); if (!list().includes(sel)) pick(list()[0]); else robot(), centre(); $('tabs').querySelector('[aria-pressed=true]').focus() };
 $('parts').onclick = e => { const b = e.target.closest('button'); if (!b) return; part = +b.dataset.k; robot(); $('parts').children[part].focus() };
-$('share').onclick = async () => { const u = location.origin + location.pathname + (asked in TXT ? '?lang=' + lang : '') + '#' + slug(sel); try { await navigator.clipboard.writeText(u); $('share').textContent = L().copied } catch { prompt(L().share, u) } setTimeout(() => { $('share').textContent = L().share }, 1800) };
+$('share').onclick = async () => { if (matchMedia('(pointer:coarse)').matches && navigator.share) { try { await navigator.share({ title: T(sel).name + ' · Robot Fighting Simulator', url: linkTo() }) } catch {} return } const u = linkTo(); try { await navigator.clipboard.writeText(u); $('share').textContent = L().copied } catch { prompt(L().share, u) } setTimeout(() => { $('share').textContent = L().share }, 1800) };
 $('tofight').onclick = () => { if (foe[1] === sel) foe[1] = foe[0]; foe[0] = sel; fight(); $('faceoff').scrollIntoView() };
 
 // ---- face-off
@@ -105,6 +107,10 @@ let near = false; const door = new IntersectionObserver(x => { if (x[0].isInters
 $('a').onchange = $('b').onchange = e => { foe[e.target.id === 'a' ? 0 : 1] = +e.target.value; fight(); history.replaceState(null, '', `#${slug(foe[0])}-vs-${slug(foe[1])}`) };
 $('random').onclick = () => { const a = Math.floor(Math.random() * R.length); let b = a; while (b === a) b = Math.floor(Math.random() * R.length); foe = [a, b]; fight(); history.replaceState(null, '', `#${slug(a)}-vs-${slug(b)}`) };
 
+// ---- the menu marks where the reader is
+const links = [...document.querySelectorAll('header nav a')], seen = new Set(), where = new IntersectionObserver(x => { for (const e of x) seen[e.isIntersecting ? 'add' : 'delete']('#' + e.target.id); const on = links.filter(a => seen.has(a.hash)).pop(); for (const a of links) if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') }, { rootMargin: '-49% 0px -50%' });
+for (const a of links) where.observe($(a.hash.slice(1)));
+
 // ---- language and links
 function speak() {
   const l = L(); document.documentElement.lang = lang; for (const e of document.querySelectorAll('[data-t]')) e.textContent = l.page[e.dataset.t] ?? TXT.en.page[e.dataset.t];
@@ -114,6 +120,9 @@ function speak() {
   $('lang-en').setAttribute('aria-pressed', lang === 'en'); $('lang-tr').setAttribute('aria-pressed', lang === 'tr'); $('prev').setAttribute('aria-label', l.prev); $('next').setAttribute('aria-label', l.next); strip(); robot(); fight();
 }
 for (const k of ['en', 'tr']) $('lang-' + k).onclick = () => { lang = k; try { store.lang = k } catch {} speak() };
-function fromLink() { const h = decodeURIComponent(location.hash.slice(1)), v = h.split('-vs-').map(bySlug); if (v.length === 2 && v[0] >= 0 && v[1] >= 0) { foe = v; fight(); $('faceoff').scrollIntoView() } else if (v[0] >= 0) { if (tab >= 0 && R[v[0]].r !== tab) { tab = -1; strip() } pick(v[0], true); $('robots').scrollIntoView() } }
+function fromLink() { const h = decodeURIComponent(location.hash.slice(1)), v = h.split('-vs-').map(bySlug); if (v.length === 2 && v[0] >= 0 && v[1] >= 0) { foe = v; fight(); land('faceoff') } else if (v[0] >= 0) { if (tab >= 0 && R[v[0]].r !== tab) { tab = -1; strip() } pick(v[0], true); land('robots') } }
+// jump, not glide, and once more when fonts and pictures have settled the page height, unless the reader has moved already
+let moved = false; for (const e of ['touchstart', 'wheel', 'pointerdown', 'keydown']) addEventListener(e, () => moved = true, { passive: true, once: true });
+function land(id) { const go = () => $(id).scrollIntoView({ behavior: 'instant' }); go(); if (!moved) for (const p of [document.fonts.ready, new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r))]) p.then(() => requestAnimationFrame(() => { if (!moved) go() })) }
 speak(); centre(); fromLink(); addEventListener('hashchange', fromLink); requestAnimationFrame(tick);
 }

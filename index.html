@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Robot Fighting Simulator"><meta property="og:description" content="47 robots, 7 parts each, all of them breakable. Meet them before launch.">
 <meta property="og:url" content="https://svlear.github.io/robotarena/"><meta property="og:image" content="https://svlear.github.io/robotarena/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/ttf" href="font/Exo2-BlackItalic.ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?5">
 </head>
 <body>
 <a class="skip" href="#robots" data-t="skip">Skip to the robots</a>
@@ -23,7 +23,7 @@
 
 <main id="top">
 <section class="hero">
-  <img src="img/hero.webp" width="1536" height="1024" alt="A fire-breathing dragon robot and a shark robot with a chainsaw nose collide in the arena" fetchpriority="high">
+  <picture><source media="(max-width:600px)" srcset="img/hero-m.webp" width="1080" height="712"><img src="img/hero.webp" width="1536" height="1024" alt="A fire-breathing dragon robot and a shark robot with a chainsaw nose collide in the arena" fetchpriority="high"></picture>
   <div class="herotext">
     <h1 data-t="h1">Build it. Smash it.</h1>
     <p data-t="lead">Online robot battles on your phone. Collect 47 robots, mix their parts and tear your rival to pieces.</p>
@@ -72,8 +72,8 @@
 <section id="game" class="game">
   <div class="wrap">
     <h2 data-t="h2game">Every part can come off</h2>
-    <div class="row big"><img src="img/fight.webp" width="1400" height="644" loading="lazy" alt="Dragon burns Shark in the arena, seen from above"><div><h3 data-t="f1h">Aim for the wheels</h3><p data-t="f1p">Armor, wheels and weapons take damage separately and break off. A robot without its weapon has to ram. A robot without wheels has to pray.</p></div></div>
-    <div class="row"><div><h3 data-t="f2h">Wake it up</h3><p data-t="f2p">Fit all seven parts of one epic or legendary robot and it awakens once per fight. Dragon takes off and rains fire. Glacier freezes the whole arena.</p></div><img src="img/awaken.webp" width="1400" height="644" loading="lazy" alt="Dragon in the air during its Fire Rain awakening"></div>
+    <div class="row big"><picture><source media="(max-width:600px)" srcset="img/fight-m.webp" width="900" height="763"><img src="img/fight.webp" width="1400" height="644" loading="lazy" alt="Dragon burns Shark in the arena, seen from above"></picture><div><h3 data-t="f1h">Aim for the wheels</h3><p data-t="f1p">Armor, wheels and weapons take damage separately and break off. A robot without its weapon has to ram. A robot without wheels has to pray.</p></div></div>
+    <div class="row"><div><h3 data-t="f2h">Wake it up</h3><p data-t="f2p">Fit all seven parts of one epic or legendary robot and it awakens once per fight. Dragon takes off and rains fire. Glacier freezes the whole arena.</p></div><picture><source media="(max-width:600px)" srcset="img/awaken-m.webp" width="900" height="763"><img src="img/awaken.webp" width="1400" height="644" loading="lazy" alt="Dragon in the air during its Fire Rain awakening"></picture></div>
     <div class="row"><img src="img/garage.webp" width="1200" height="900" loading="lazy" alt="The garage screen with Golden King on the platform"><div><h3 data-t="f3h">Or build your own monster</h3><p data-t="f3p">Every part fits every robot. Put a shark's saw on a bull, add spider legs and paint it. Mixed parts earn team bonuses too.</p></div></div>
   </div>
 </section>
@@ -94,6 +94,6 @@
 
 <footer><div class="wrap"><span>© 2026 Voo Game Studio</span><nav><a data-doc="support" href="support.html#en" data-t="support">Support</a><a data-doc="privacy" href="privacy.html#en" data-t="privacy">Privacy</a><a data-doc="terms" href="terms.html#en" data-t="terms">Terms</a><a data-doc="delete" href="delete.html#en" data-t="del">Account deletion</a></nav></div></footer>
 <noscript><p style="padding:20px;text-align:center">Turn on JavaScript to see the robots.</p></noscript>
-<script src="robots.js"></script><script src="app.js?2"></script>
+<script src="robots.js"></script><script src="app.js?5"></script>
 </body>
 </html>
