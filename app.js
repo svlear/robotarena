@@ -6,20 +6,20 @@ const $ = id => document.getElementById(id), R = window.ROBOTS, N = 24, CW = 640
 const KEY = ['#c2c4e0', '#4db0ff', '#b876ff', '#ffcc47'], SEASON2 = 26;
 const TXT = {
   en: { rar: ['Common', 'Rare', 'Epic', 'Legendary'], all: 'All', weapon: 'Weapon', power: 'Special power', wake: 'Awakening', late: 'Arrives in an update after launch', lateGold: 'Final reward of the golden Battle Pass, arrives in an update after launch',
-    st: { pw: 'Power', hp: 'Health', dmg: 'Damage', spd: 'Speed', kg: 'Weight' }, u: { spd: ' m/s', kg: ' kg' }, copied: 'Link copied', share: 'Copy link', prev: 'Previous robot', next: 'Next robot', turn: 'Turn the robot', soon: 'Coming soon to iOS and Android', ios: 'App Store', android: 'Google Play',
+    st: { pw: 'Power', hp: 'Health', dmg: 'Damage', spd: 'Speed', kg: 'Weight' }, u: { spd: ' m/s', kg: ' kg' }, copied: 'Link copied', share: 'Copy link', prev: 'Previous robot', next: 'Next robot', turn: 'Turn the robot', soon: 'Coming soon to iOS and Android', choose: 'Choose…', voted: n => `You're waiting for ${n}. Tap another robot to change your vote.`, crowd: (n, w) => `${n.toLocaleString('en')} people are waiting`, lead: 'Most awaited so far', email: 'Your email', consent: 'I am 13 or older. Email me once when the game is out. <a href="privacy.html#site-en">Privacy</a>', joined: 'Done. You will hear from us on launch day.', left: 'If that address was on the list, it is gone now.', badMail: 'Check the email address.', needOk: 'Tick the box so we may email you.', busy: 'Too many tries from this network. Try again in an hour.', off: 'Could not reach the server. Try again in a moment.', ios: 'App Store', android: 'Google Play',
     slots: ['Chassis', 'Wheels', 'Weapon', 'Front armor', 'Side armor', 'Core', 'Accessory'],
     does: ['Sets the health of the whole robot and how much weight it can carry.', 'Set the speed. Lose them and the robot limps.', 'Every robot type brings its own way to hurt.', 'Takes the hits when you ram head-on.', 'Protects the flanks.', 'Holds the special power.', 'Adds extra health to the body.'],
     tapPart: 'Tap a part to see what it does.', modes: [['Online', 'Best of three rounds against a rival at your level. The only mode that moves your rank.'], ['With a friend', 'Add each other with a friend code and settle it.'], ['Trap arena', 'Saw wheels along the walls, fire in the corners. Push, don\'t get pushed.'], ['Against the AI', 'No pressure. Learn a new robot before you take it online.']],
     ranks: ['Scrap', 'Bronze', 'Steel', 'Gold', 'Plasma', 'Champion'],
     same: n => `${n} against ${n}. Same machine, so only the driver matters.`, edge: { hp: 'can take more', dmg: 'hits harder', spd: 'is faster' }, tie: 'Dead even on paper.', and: ' and ' },
   tr: { rar: ['Sıradan', 'Nadir', 'Epik', 'Efsanevi'], all: 'Hepsi', weapon: 'Silah', power: 'Özel güç', wake: 'Uyanış', late: 'Çıkıştan sonraki güncellemeyle geliyor', lateGold: 'Altın Battle Pass\'in son ödülü, çıkıştan sonraki güncellemeyle geliyor',
-    st: { pw: 'Güç', hp: 'Can', dmg: 'Hasar', spd: 'Hız', kg: 'Ağırlık' }, u: { spd: ' m/sn', kg: ' kg' }, copied: 'Bağlantı kopyalandı', share: 'Bağlantıyı kopyala', prev: 'Önceki robot', next: 'Sonraki robot', turn: 'Robotu çevir', soon: 'Yakında iOS ve Android\'de', ios: 'App Store', android: 'Google Play',
+    st: { pw: 'Güç', hp: 'Can', dmg: 'Hasar', spd: 'Hız', kg: 'Ağırlık' }, u: { spd: ' m/sn', kg: ' kg' }, copied: 'Bağlantı kopyalandı', share: 'Bağlantıyı kopyala', prev: 'Önceki robot', next: 'Sonraki robot', turn: 'Robotu çevir', soon: 'Yakında iOS ve Android\'de', choose: 'Seç…', voted: n => `${n} için bekliyorsun. Oyunu değiştirmek için başka robota dokun.`, crowd: n => `${n.toLocaleString('tr')} kişi bekliyor`, lead: 'Şimdilik en çok beklenenler', email: 'E-posta adresin', consent: '13 yaşında veya daha büyüğüm. Oyun çıkınca bana bir kez e-posta gönderin. <a href="privacy.html#site">Gizlilik</a>', joined: 'Tamam. Çıktığı gün haber vereceğiz.', left: 'Bu adres listedeyse artık silindi.', badMail: 'E-posta adresini kontrol et.', needOk: 'E-posta gönderebilmemiz için kutuyu işaretle.', busy: 'Bu ağdan çok fazla deneme yapıldı. Bir saat sonra yeniden dene.', off: 'Sunucuya ulaşılamadı. Biraz sonra yeniden dene.', ios: 'App Store', android: 'Google Play',
     slots: ['Şasi', 'Tekerlek', 'Silah', 'Ön zırh', 'Yan zırh', 'Çekirdek', 'Aksesuar'],
     does: ['Robotun canını ve taşıyabileceği ağırlığı belirler.', 'Hızı belirler. Koparsa robot topallar.', 'Her robot türünün can yakma biçimi farklı.', 'Kafa kafaya toslayınca darbeyi karşılar.', 'Yanları korur.', 'Özel gücü taşır.', 'Gövdeye ek can verir.'],
     tapPart: 'Ne işe yaradığını görmek için bir parçaya dokun.', modes: [['Online', 'Seviyene yakın bir rakiple üç roundluk maç. Rankını yalnızca bu mod değiştirir.'], ['Arkadaşınla', 'Arkadaş koduyla ekleşin, hesabı arenada görün.'], ['Tuzaklı arena', 'Duvarlarda dişli çarklar, köşelerde alev. İt, itilme.'], ['Yapay zekâya karşı', 'Baskı yok. Yeni robotunu online\'a çıkmadan önce tanı.']],
     ranks: ['Hurda', 'Bronz', 'Çelik', 'Altın', 'Plazma', 'Şampiyon'],
     same: n => `${n}, ${n} karşısında. Makine aynı, farkı sürücü yaratır.`, edge: { hp: 'daha dayanıklı', dmg: 'daha sert vuruyor', spd: 'daha hızlı' }, tie: 'Kâğıt üstünde tam eşitlik.', and: ' ve ',
-    page: { skip: 'Robotlara geç', navRobots: 'Robotlar', navVs: 'Karşılaştır', navGame: 'Oyun', h1: 'Kur. Parçala.', lead: 'Telefonunda online robot savaşları. 47 robotu topla, parçalarını karıştır, rakibini parçalarına ayır.', meet: 'Robotlarla tanış', h2robots: 'Dövüşçünü seç', hint: 'Çevirmek için sürükle', tofight: 'Karşılaştırmaya gönder', h2vs: 'Kim kazanır?', random: 'Rastgele maç', left: 'Sol köşe', right: 'Sağ köşe', fine: 'Sayılar 1. seviyedeki tam robotlar içindir. Arenada gerisini sürüşün belirler.', h2game: 'Her parça kopabilir', f1h: 'Tekerleklere nişan al', f1p: 'Zırh, tekerlek ve silah ayrı ayrı hasar alır ve kopar. Silahı kopan robot toslamak zorunda. Tekerleği kopan ise dua etmek.', f2h: 'Onu uyandır', f2p: 'Epik ya da efsanevi bir robotun yedi parçasını da tak, maçta bir kez uyansın. Ejder havalanıp ateş yağdırır. Buzul bütün arenayı dondurur.', f3h: 'Ya da kendi canavarını kur', f3p: 'Her parça her robota uyar. Boğaya köpekbalığının testeresini tak, örümcek bacağı ekle, boya. Karışık parçalar da takım bonusu kazandırır.', h2modes: 'Dövüşmenin dört yolu', climb: 'Hurdadan Şampiyonluğa tırman', h2last: 'Arena yakında açılıyor', lastp: 'Kaybetmeyi göze aldığın bir robot getir.', support: 'Destek', privacy: 'Gizlilik', terms: 'Koşullar', del: 'Hesap silme' } }
+    page: { skip: 'Robotlara geç', navRobots: 'Robotlar', navVs: 'Karşılaştır', navGame: 'Oyun', h1: 'Kur. Parçala.', lead: 'Telefonunda online robot savaşları. 47 robotu topla, parçalarını karıştır, rakibini parçalarına ayır.', meet: 'Robotlarla tanış', h2robots: 'Dövüşçünü seç', hint: 'Çevirmek için sürükle', tofight: 'Karşılaştırmaya gönder', h2vs: 'Kim kazanır?', random: 'Rastgele maç', left: 'Sol köşe', right: 'Sağ köşe', fine: 'Sayılar 1. seviyedeki tam robotlar içindir. Arenada gerisini sürüşün belirler.', h2game: 'Her parça kopabilir', f1h: 'Tekerleklere nişan al', f1p: 'Zırh, tekerlek ve silah ayrı ayrı hasar alır ve kopar. Silahı kopan robot toslamak zorunda. Tekerleği kopan ise dua etmek.', f2h: 'Onu uyandır', f2p: 'Epik ya da efsanevi bir robotun yedi parçasını da tak, maçta bir kez uyansın. Ejder havalanıp ateş yağdırır. Buzul bütün arenayı dondurur.', f3h: 'Ya da kendi canavarını kur', f3p: 'Her parça her robota uyar. Boğaya köpekbalığının testeresini tak, örümcek bacağı ekle, boya. Karışık parçalar da takım bonusu kazandırır.', h2modes: 'Dövüşmenin dört yolu', climb: 'Hurdadan Şampiyonluğa tırman', h2last: 'Arena yakında açılıyor', lastp: 'Hangi robotu bekliyorsun? Dokun, oyunu ver.', other: 'Başka bir robot', mailh: 'Çıktığı gün tek e-posta al', send: 'Haber ver', leave: 'E-postamı listeden sil', tell: 'Çıkınca haber ver', nav4: 'Oy ver', support: 'Destek', privacy: 'Gizlilik', terms: 'Koşullar', del: 'Hesap silme' } }
 };
 TXT.en.page = {}; for (const e of document.querySelectorAll('[data-t]')) TXT.en.page[e.dataset.t] = e.textContent;
 
@@ -111,13 +111,48 @@ $('random').onclick = () => { const a = Math.floor(Math.random() * R.length); le
 const links = [...document.querySelectorAll('header nav a')], seen = new Set(), where = new IntersectionObserver(x => { for (const e of x) seen[e.isIntersecting ? 'add' : 'delete']('#' + e.target.id); const on = links.filter(a => seen.has(a.hash)).pop(); for (const a of links) if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') }, { rootMargin: '-49% 0px -50%' });
 for (const a of links) where.observe($(a.hash.slice(1)));
 
+// ---- votes and the launch list: Supabase project "robot-fighting-site"; the key is the public one, the tables themselves cannot be read from here
+const API = 'https://phdfidfqstywsosrrhjo.supabase.co/rest/v1/rpc/site_', APIKEY = 'sb_publishable_4HH2CSHTLk6yzmv85NqQwQ_KCG-b483';
+async function call(name, body = {}) {
+  try { const r = await fetch(API + name, { method: 'POST', headers: { apikey: APIKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) }); return r.ok ? await r.json() : { error: 'off' } } catch { return { error: 'off' } }
+}
+const FIRST = ['Ejder', 'Kopekbaligi', 'Kraken', 'Samuray', 'Karadelik', 'AltinKral'].map(id => R.findIndex(r => r.id === id));
+let mine = -1, board = null, voting = false, saidKey = '', mailKey = '';
+try { mine = R.findIndex(r => r.id === store.vote) } catch {}
+function device() { let d; try { d = store.device } catch {} if (!d) { d = crypto.randomUUID(); try { store.device = d } catch {} } return d }
+function wait() {
+  const l = L(), shown = mine >= 0 && !FIRST.includes(mine) ? [...FIRST.slice(0, 5), mine] : FIRST;
+  $('picks').innerHTML = shown.map(i => `<button type="button" data-i="${i}" aria-pressed="${i === mine}"><img src="img/thumb/${R[i].id}.webp" width="240" height="165" loading="lazy" alt="">${T(i).name}</button>`).join('');
+  $('other').innerHTML = `<option value="">${l.choose}</option>` + order.filter(i => !shown.includes(i)).map(i => `<option value="${i}">${T(i).name}</option>`).join('');
+  $('said').textContent = saidKey ? l[saidKey] : mine >= 0 ? l.voted(T(mine).name) : '';
+  const t = board && board.top || []; $('lead').hidden = !t.length;
+  $('lead').innerHTML = t.length ? `<li class="cap">${board.total ? l.crowd(board.total) : l.lead}</li>` + t.map(x => [R.findIndex(r => r.id === x.robot), x.share]).filter(x => x[0] >= 0).map(([i, p]) => `<li><b>${T(i).name}</b>${p == null ? '' : `<u><i style="width:${p}%"></i></u><span>${lang === 'tr' ? '%' + p : p + '%'}</span>`}</li>`).join('') : '';
+  $('email').placeholder = l.email; $('email').setAttribute('aria-label', l.email); $('oktext').innerHTML = l.consent; $('mailsaid').textContent = mailKey ? l[mailKey] : '';
+  $('mail').hidden = $('tell').hidden = !!(STORE.ios || STORE.android);
+}
+async function vote(i) {
+  if (voting || i < 0) return; voting = true; const was = mine; mine = i; saidKey = ''; wait();
+  const r = await call('vote', { p_robot: R[i].id, p_device: device() }); voting = false;
+  if (r.error) { mine = was; saidKey = r.error === 'busy' ? 'busy' : 'off' } else { board = r; try { store.vote = R[i].id } catch {} } wait();
+}
+$('picks').onclick = e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; vote(i); $('picks').querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }) } };
+$('other').onchange = e => { if (e.target.value) vote(+e.target.value) };
+async function mailing(name, need) {
+  const a = $('email').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(a)) { mailKey = 'badMail'; wait(); return $('email').focus() }
+  if (need && !$('ok').checked) { mailKey = 'needOk'; wait(); return $('ok').focus() }
+  $('send').disabled = $('leave').disabled = true; const r = await call(name, name === 'join' ? { p_email: a, p_lang: lang } : { p_email: a }); $('send').disabled = $('leave').disabled = false;
+  mailKey = r.error ? { bad: 'badMail', busy: 'busy' }[r.error] || 'off' : name === 'join' ? 'joined' : 'left'; if (!r.error) { $('email').value = ''; $('ok').checked = false } wait();
+}
+$('mail').onsubmit = e => { e.preventDefault(); mailing('join', true) }; $('leave').onclick = () => mailing('leave', false);
+new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); call('results').then(r => { if (!r.error && !board) { board = r; wait() } }) } }, { rootMargin: '500px' }).observe($('wait'));
+
 // ---- language and links
 function speak() {
   const l = L(); document.documentElement.lang = lang; for (const e of document.querySelectorAll('[data-t]')) e.textContent = l.page[e.dataset.t] ?? TXT.en.page[e.dataset.t];
   for (const e of document.querySelectorAll('[data-doc]')) e.href = e.dataset.doc + '.html' + (lang === 'en' ? '#en' : '');
   for (const e of document.querySelectorAll('.stores')) e.innerHTML = ['ios', 'android'].filter(k => STORE[k]).map(k => `<a class="btn small" href="${STORE[k]}">${l[k]}</a>`).join('') || l.soon;
   $('modes').innerHTML = l.modes.map(m => `<li><h3>${m[0]}</h3><p>${m[1]}</p></li>`).join(''); $('ranks').innerHTML = l.ranks.map((n, k) => `<li><img src="img/rank${k}.webp" width="160" height="160" loading="lazy" alt="">${n}</li>`).join('');
-  $('lang-en').setAttribute('aria-pressed', lang === 'en'); $('lang-tr').setAttribute('aria-pressed', lang === 'tr'); $('prev').setAttribute('aria-label', l.prev); $('next').setAttribute('aria-label', l.next); strip(); robot(); fight();
+  $('lang-en').setAttribute('aria-pressed', lang === 'en'); $('lang-tr').setAttribute('aria-pressed', lang === 'tr'); $('prev').setAttribute('aria-label', l.prev); $('next').setAttribute('aria-label', l.next); strip(); robot(); fight(); wait();
 }
 for (const k of ['en', 'tr']) $('lang-' + k).onclick = () => { lang = k; try { store.lang = k } catch {} speak() };
 function fromLink() { const h = decodeURIComponent(location.hash.slice(1)), v = h.split('-vs-').map(bySlug); if (v.length === 2 && v[0] >= 0 && v[1] >= 0) { foe = v; fight(); land('faceoff') } else if (v[0] >= 0) { if (tab >= 0 && R[v[0]].r !== tab) { tab = -1; strip() } pick(v[0], true); land('robots') } }

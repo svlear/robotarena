@@ -11,13 +11,13 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Robot Fighting Simulator"><meta property="og:description" content="47 robots, 7 parts each, all of them breakable. Meet them before launch.">
 <meta property="og:url" content="https://svlear.github.io/robotarena/"><meta property="og:image" content="https://svlear.github.io/robotarena/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/ttf" href="font/Exo2-BlackItalic.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?5">
+<link rel="stylesheet" href="style.css?6">
 </head>
 <body>
 <a class="skip" href="#robots" data-t="skip">Skip to the robots</a>
 <header>
   <a class="logo" href="#top">Robot Fighting <b>Simulator</b></a>
-  <nav><a href="#robots" data-t="navRobots">Robots</a><a href="#faceoff" data-t="navVs">Face-off</a><a href="#game" data-t="navGame">The game</a></nav>
+  <nav><a href="#robots" data-t="navRobots">Robots</a><a href="#faceoff" data-t="navVs">Face-off</a><a href="#game" data-t="navGame">The game</a><a href="#wait" data-t="nav4">Vote</a></nav>
   <div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-tr" type="button" aria-pressed="false">TR</button></div>
 </header>
 
@@ -27,7 +27,7 @@
   <div class="herotext">
     <h1 data-t="h1">Build it. Smash it.</h1>
     <p data-t="lead">Online robot battles on your phone. Collect 47 robots, mix their parts and tear your rival to pieces.</p>
-    <div class="cta"><a class="btn" href="#robots" data-t="meet">Meet the robots</a><span class="stores"></span></div>
+    <div class="cta"><a class="btn" href="#robots" data-t="meet">Meet the robots</a><a class="ghost big" id="tell" href="#wait" data-t="tell">Tell me when it's out</a><span class="stores"></span></div>
   </div>
 </section>
 
@@ -87,13 +87,25 @@
   </div>
 </section>
 
-<section class="last">
-  <div class="wrap"><h2 data-t="h2last">The arena opens soon</h2><p data-t="lastp">Bring a robot you don't mind losing.</p><div class="cta"><span class="stores"></span></div></div>
+<section class="last" id="wait">
+  <div class="wrap"><h2 data-t="h2last">The arena opens soon</h2><p data-t="lastp">Which robot are you waiting for? Tap to vote.</p>
+    <div class="picks" id="picks"></div>
+    <label class="other"><span data-t="other">Another robot</span><select id="other"></select></label>
+    <p class="said" id="said" role="status"></p>
+    <ol class="top" id="lead"></ol>
+    <form class="mail" id="mail" novalidate>
+      <h3 data-t="mailh">Get one email on launch day</h3>
+      <div class="mailrow"><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required><button class="btn small" id="send" type="submit" data-t="send">Tell me</button></div>
+      <label class="ok"><input id="ok" type="checkbox"><span id="oktext"></span></label>
+      <p class="said" id="mailsaid" role="status"></p>
+      <button class="leave" id="leave" type="button" data-t="leave">Take my email off the list</button>
+    </form>
+    <div class="cta"><span class="stores"></span></div></div>
 </section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 Voo Game Studio</span><nav><a data-doc="support" href="support.html#en" data-t="support">Support</a><a data-doc="privacy" href="privacy.html#en" data-t="privacy">Privacy</a><a data-doc="terms" href="terms.html#en" data-t="terms">Terms</a><a data-doc="delete" href="delete.html#en" data-t="del">Account deletion</a></nav></div></footer>
 <noscript><p style="padding:20px;text-align:center">Turn on JavaScript to see the robots.</p></noscript>
-<script src="robots.js"></script><script src="app.js?5"></script>
+<script src="robots.js"></script><script src="app.js?6"></script>
 </body>
 </html>
