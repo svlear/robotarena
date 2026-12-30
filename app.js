@@ -28,7 +28,8 @@ const order = R.map((_, i) => i).sort((a, b) => R[b].r - R[a].r || a - b), bySlu
 const max = k => Math.max(...R.map(r => r[k])), MAX = { pw: max('pw'), hp: max('hp'), dmg: max('dmg'), spd: max('spd'), kg: max('kg') };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let store = {}; try { store = localStorage } catch {}
-let lang = store.lang || ((navigator.language || '').startsWith('tr') ? 'tr' : 'en'), sel = 3, tab = -1, part = -1, foe = [3, 5], angle = 0, vel = 0, auto = !still, drag = null, shown = false, drawn = '';
+const asked = new URLSearchParams(location.search).get('lang'); // ?lang=en or ?lang=tr opens the site in that language
+let lang = (asked in TXT && asked) || store.lang || ((navigator.language || '').startsWith('tr') ? 'tr' : 'en'), sel = 3, tab = -1, part = -1, foe = [3, 5], angle = 0, vel = 0, auto = !still, drag = null, shown = false, drawn = '';
 const L = () => TXT[lang], T = i => R[i][lang];
 const num = (v, k) => (k === 'spd' ? v.toFixed(1) : Math.round(v).toString()).replace('.', lang === 'tr' ? ',' : '.');
 
@@ -87,7 +88,7 @@ $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 $('strip').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i) };
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = +b.dataset.k; strip(); if (!list().includes(sel)) pick(list()[0]); else robot(), centre(); $('tabs').querySelector('[aria-pressed=true]').focus() };
 $('parts').onclick = e => { const b = e.target.closest('button'); if (!b) return; part = +b.dataset.k; robot(); $('parts').children[part].focus() };
-$('share').onclick = async () => { const u = location.origin + location.pathname + '#' + slug(sel); try { await navigator.clipboard.writeText(u); $('share').textContent = L().copied } catch { prompt(L().share, u) } setTimeout(() => { $('share').textContent = L().share }, 1800) };
+$('share').onclick = async () => { const u = location.origin + location.pathname + (asked in TXT ? '?lang=' + lang : '') + '#' + slug(sel); try { await navigator.clipboard.writeText(u); $('share').textContent = L().copied } catch { prompt(L().share, u) } setTimeout(() => { $('share').textContent = L().share }, 1800) };
 $('tofight').onclick = () => { if (foe[1] === sel) foe[1] = foe[0]; foe[0] = sel; fight(); $('faceoff').scrollIntoView() };
 
 // ---- face-off
