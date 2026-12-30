@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot Fighting Simulator</title>
+<meta name="description" content="Meet all 47 robots of Robot Fighting Simulator, a mobile game of online robot battles. Spin them around, compare their weapons and pick your fighter. Coming soon to iOS and Android.">
+<meta name="theme-color" content="#0d0719">
+<link rel="canonical" href="https://svlear.github.io/robotarena/">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Robot Fighting Simulator"><meta property="og:description" content="47 robots, 7 parts each, all of them breakable. Meet them before launch.">
+<meta property="og:url" content="https://svlear.github.io/robotarena/"><meta property="og:image" content="https://svlear.github.io/robotarena/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/ttf" href="font/Exo2-BlackItalic.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#robots" data-t="skip">Skip to the robots</a>
+<header>
+  <a class="logo" href="#top">Robot Fighting <b>Simulator</b></a>
+  <nav><a href="#robots" data-t="navRobots">Robots</a><a href="#faceoff" data-t="navVs">Face-off</a><a href="#game" data-t="navGame">The game</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-tr" type="button" aria-pressed="false">TR</button></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/hero.webp" width="1536" height="1024" alt="A fire-breathing dragon robot and a shark robot with a chainsaw nose collide in the arena" fetchpriority="high">
+  <div class="herotext">
+    <h1 data-t="h1">Build it. Smash it.</h1>
+    <p data-t="lead">Online robot battles on your phone. Collect 47 robots, mix their parts and tear your rival to pieces.</p>
+    <div class="cta"><a class="btn" href="#robots" data-t="meet">Meet the robots</a><span class="stores"></span></div>
+  </div>
+</section>
+
+<section id="robots" class="robots">
+  <div class="wrap">
+    <div class="head"><h2 data-t="h2robots">Pick your fighter</h2><div class="tabs" id="tabs" role="group" aria-label="Rarity"></div></div>
+    <div class="show">
+      <div class="info">
+        <p class="rar" id="rar"></p><h3 id="name"></h3><p class="late" id="late"></p>
+        <dl id="skills"></dl>
+      </div>
+      <div class="stage" id="stage" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0">
+        <i class="ring"></i><canvas id="spin" width="960" height="660"></canvas>
+        <button class="arrow prev" id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="arrow next" id="next" type="button"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        <p class="hint" data-t="hint">Drag to turn</p>
+      </div>
+      <div class="side">
+        <div id="stats" class="stats"></div>
+        <div class="acts"><button class="btn small" id="tofight" type="button" data-t="tofight">Send to face-off</button><button class="ghost" id="share" type="button" data-t="share">Copy link</button></div>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+    <div class="parts" id="parts"></div><p class="partnote" id="partnote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="faceoff" class="faceoff">
+  <div class="wrap">
+    <div class="head"><h2 data-t="h2vs">Who takes it?</h2><button class="ghost" id="random" type="button" data-t="random">Random match</button></div>
+    <div class="ring2">
+      <div class="corner"><label for="a" data-t="left">Left corner</label><select id="a"></select><canvas id="ca" width="640" height="440"></canvas></div>
+      <img class="vs" src="img/vs.webp" width="360" height="261" alt="versus" loading="lazy">
+      <div class="corner"><label for="b" data-t="right">Right corner</label><select id="b"></select><canvas id="cb" width="640" height="440"></canvas></div>
+    </div>
+    <div class="cmp" id="cmp"></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <p class="fine" data-t="fine">Numbers are for complete robots at level 1. In the arena, driving decides the rest.</p>
+  </div>
+</section>
+
+<section id="game" class="game">
+  <div class="wrap">
+    <h2 data-t="h2game">Every part can come off</h2>
+    <div class="row big"><img src="img/fight.webp" width="1400" height="644" loading="lazy" alt="Dragon burns Shark in the arena, seen from above"><div><h3 data-t="f1h">Aim for the wheels</h3><p data-t="f1p">Armor, wheels and weapons take damage separately and break off. A robot without its weapon has to ram. A robot without wheels has to pray.</p></div></div>
+    <div class="row"><div><h3 data-t="f2h">Wake it up</h3><p data-t="f2p">Fit all seven parts of one epic or legendary robot and it awakens once per fight. Dragon takes off and rains fire. Glacier freezes the whole arena.</p></div><img src="img/awaken.webp" width="1400" height="644" loading="lazy" alt="Dragon in the air during its Fire Rain awakening"></div>
+    <div class="row"><img src="img/garage.webp" width="1200" height="900" loading="lazy" alt="The garage screen with Golden King on the platform"><div><h3 data-t="f3h">Or build your own monster</h3><p data-t="f3p">Every part fits every robot. Put a shark's saw on a bull, add spider legs and paint it. Mixed parts earn team bonuses too.</p></div></div>
+  </div>
+</section>
+
+<section class="modes">
+  <div class="wrap">
+    <h2 data-t="h2modes">Four ways to fight</h2>
+    <ul id="modes"></ul>
+    <h3 class="climb" data-t="climb">Climb from Scrap to Champion</h3>
+    <ol id="ranks"></ol>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap"><h2 data-t="h2last">The arena opens soon</h2><p data-t="lastp">Bring a robot you don't mind losing.</p><div class="cta"><span class="stores"></span></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Voo Game Studio</span><nav><a data-doc="support" href="support.html#en" data-t="support">Support</a><a data-doc="privacy" href="privacy.html#en" data-t="privacy">Privacy</a><a data-doc="terms" href="terms.html#en" data-t="terms">Terms</a><a data-doc="delete" href="delete.html#en" data-t="del">Account deletion</a></nav></div></footer>
+<noscript><p style="padding:20px;text-align:center">Turn on JavaScript to see the robots.</p></noscript>
+<script src="robots.js"></script><script src="app.js"></script>
+</body>
+</html>
